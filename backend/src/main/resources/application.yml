@@ -1,0 +1,84 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: productivity-agent
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/productivity}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:update}
+    show-sql: ${SHOW_SQL:false}
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    open-in-view: false
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 5000ms
+  mail:
+    host: ${MAIL_HOST:}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+# Ollama
+ollama:
+  base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+  model: ${OLLAMA_MODEL:mistral}
+  timeout-seconds: ${OLLAMA_TIMEOUT:60}
+
+# Reminders
+reminder:
+  check-interval-cron: ${REMINDER_CRON:0 */5 * * * *}
+  max-study-hours-per-day: ${REMINDER_MAX_STUDY_HOURS:6}
+
+# Weekly summary
+weekly-summary:
+  cron: ${WEEKLY_SUMMARY_CRON:0 0 20 * * SUN}
+
+# App / notifications (calendar & notifications integration)
+app:
+  base-url: ${APP_BASE_URL:http://localhost:5173}
+  jwt:
+    secret: ${APP_JWT_SECRET:change-me-in-production-use-long-secret-at-least-256-bits}
+    expiration-ms: ${APP_JWT_EXPIRATION_MS:86400000}
+  notification:
+    email: ${APP_NOTIFICATION_EMAIL:}
+    from-name: ${APP_NOTIFICATION_FROM_NAME:Productivity Agent}
+    from-address: ${APP_NOTIFICATION_FROM_ADDRESS:}
+
+# Google OAuth (do not commit secrets; use env)
+google:
+  client-id: ${GOOGLE_CLIENT_ID:}
+  client-secret: ${GOOGLE_CLIENT_SECRET:}
+  redirect-uri: ${GOOGLE_REDIRECT_URI:http://localhost:8080/api/auth/google/callback}
+
+# Web Push VAPID (private key in env only)
+web-push:
+  vapid-public-key: ${VAPID_PUBLIC_KEY:}
+  vapid-private-key: ${VAPID_PRIVATE_KEY:}
+
+# CORS (frontend origin for dev)
+cors:
+  allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:5174,http://localhost:5175,http://localhost:3000}
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  level:
+    root: INFO
+    com.productivity.agent: ${LOG_LEVEL_AGENT:DEBUG}

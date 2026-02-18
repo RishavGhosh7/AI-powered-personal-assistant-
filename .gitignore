@@ -1,0 +1,7 @@
+# Environment (contains secrets)
+.env
+
+# Build outputs
+backend/target/
+frontend/dist/
+node_modules/
